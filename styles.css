@@ -1,0 +1,691 @@
+/* Retro Gaming Stylesheet - Pixel Art Theme */
+
+:root {
+    --retro-bg: #1a1a2e;
+    --retro-dark: #0f0f1e;
+    --retro-green: #00ff41;
+    --retro-green-dark: #00cc33;
+    --retro-yellow: #ffd700;
+    --retro-red: #ff0040;
+    --retro-blue: #00aaff;
+    --retro-purple: #aa00ff;
+    --retro-white: #ffffff;
+    --retro-gray: #888888;
+    --retro-border: #333366;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    background: var(--retro-dark);
+    color: var(--retro-green);
+    line-height: 1.6;
+    overflow-x: hidden;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+/* HUD Header */
+.hud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: var(--retro-bg);
+    border-bottom: 4px solid var(--retro-green);
+    box-shadow: 0 4px 0 var(--retro-green-dark);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.hud-left, .hud-right {
+    display: flex;
+    gap: 20px;
+    flex: 1;
+}
+
+.hud-center {
+    flex: 2;
+    text-align: center;
+}
+
+.hud-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hud-label {
+    font-size: 8px;
+    color: var(--retro-gray);
+    text-transform: uppercase;
+}
+
+.hud-value {
+    font-size: 14px;
+    color: var(--retro-yellow);
+    text-shadow: 2px 2px 0 var(--retro-dark);
+}
+
+.retro-title {
+    font-size: 16px;
+    color: var(--retro-green);
+    text-shadow: 3px 3px 0 var(--retro-dark), 0 0 10px var(--retro-green);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 3px 3px 0 var(--retro-dark), 0 0 10px var(--retro-green); }
+    to { text-shadow: 3px 3px 0 var(--retro-dark), 0 0 20px var(--retro-green), 0 0 30px var(--retro-green); }
+}
+
+/* Quest Log Navigation */
+.quest-log {
+    position: fixed;
+    left: 20px;
+    top: 100px;
+    width: 250px;
+    background: var(--retro-bg);
+    border: 3px solid var(--retro-green);
+    padding: 15px;
+    box-shadow: 4px 4px 0 var(--retro-green-dark);
+    z-index: 90;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+}
+
+.quest-log-title {
+    font-size: 10px;
+    color: var(--retro-yellow);
+    text-align: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--retro-green);
+}
+
+.quest-list {
+    list-style: none;
+}
+
+.quest-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    margin-bottom: 5px;
+    background: var(--retro-dark);
+    border: 2px solid var(--retro-border);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 9px;
+}
+
+.quest-item:hover {
+    background: var(--retro-bg);
+    border-color: var(--retro-green);
+    transform: translateX(5px);
+}
+
+.quest-item.completed {
+    border-color: var(--retro-green);
+    background: rgba(0, 255, 65, 0.1);
+}
+
+.quest-item.completed .quest-icon {
+    color: var(--retro-green);
+}
+
+.quest-icon {
+    font-size: 12px;
+    color: var(--retro-gray);
+}
+
+.quest-text {
+    flex: 1;
+    color: var(--retro-white);
+}
+
+.quest-status {
+    color: var(--retro-gray);
+    font-size: 10px;
+}
+
+.quest-item.completed .quest-status {
+    color: var(--retro-green);
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 300px;
+    margin-right: 200px;
+    padding: 40px 20px;
+    max-width: 900px;
+}
+
+.content-section {
+    margin-bottom: 60px;
+    scroll-margin-top: 100px;
+}
+
+.section-title {
+    font-size: 18px;
+    color: var(--retro-yellow);
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0 var(--retro-dark);
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.7; }
+}
+
+.retro-box {
+    background: var(--retro-bg);
+    border: 4px solid var(--retro-green);
+    padding: 25px;
+    box-shadow: 6px 6px 0 var(--retro-green-dark);
+    position: relative;
+}
+
+.retro-box::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border: 2px solid var(--retro-dark);
+    pointer-events: none;
+}
+
+.retro-text {
+    font-size: 10px;
+    color: var(--retro-white);
+    line-height: 1.8;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+/* Pixel Portraits */
+.pixel-portrait {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+    align-items: flex-start;
+}
+
+.portrait-frame {
+    width: 80px;
+    height: 80px;
+    border: 4px solid var(--retro-green);
+    background: var(--retro-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 4px 4px 0 var(--retro-green-dark);
+    flex-shrink: 0;
+    animation: pixel-bounce 2s ease-in-out infinite;
+}
+
+@keyframes pixel-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.portrait-pixel {
+    font-size: 40px;
+    image-rendering: pixelated;
+}
+
+.portrait-info {
+    flex: 1;
+}
+
+.portrait-name {
+    font-size: 12px;
+    color: var(--retro-yellow);
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 0 var(--retro-dark);
+}
+
+/* Stats HUD */
+.stats-hud {
+    margin: 20px 0;
+}
+
+.stat-bar {
+    margin-bottom: 20px;
+}
+
+.stat-label {
+    font-size: 9px;
+    color: var(--retro-gray);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.stat-bar-container {
+    position: relative;
+    width: 100%;
+    height: 30px;
+    background: var(--retro-dark);
+    border: 3px solid var(--retro-border);
+    overflow: hidden;
+}
+
+.stat-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--retro-green) 0%, var(--retro-green-dark) 100%);
+    border-right: 2px solid var(--retro-white);
+    transition: width 1s ease-out;
+    position: relative;
+}
+
+.stat-bar-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 4px,
+        rgba(255, 255, 255, 0.1) 4px,
+        rgba(255, 255, 255, 0.1) 8px
+    );
+}
+
+.progress-animated {
+    animation: progress-pulse 2s ease-in-out infinite;
+}
+
+@keyframes progress-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+.stat-bar-text {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10px;
+    color: var(--retro-white);
+    text-shadow: 2px 2px 0 var(--retro-dark);
+    z-index: 1;
+}
+
+/* Boss Battle Section */
+.boss-battle {
+    background: var(--retro-dark);
+    border: 4px solid var(--retro-red);
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 6px 6px 0 var(--retro-red);
+}
+
+.boss-header {
+    margin-bottom: 15px;
+}
+
+.boss-name {
+    font-size: 12px;
+    color: var(--retro-red);
+    margin-bottom: 10px;
+    text-align: center;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0 var(--retro-dark);
+}
+
+.boss-hp-bar {
+    position: relative;
+    width: 100%;
+    height: 40px;
+    background: var(--retro-dark);
+    border: 3px solid var(--retro-red);
+    overflow: hidden;
+}
+
+.boss-hp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--retro-red) 0%, #cc0033 100%);
+    transition: width 1s ease-out;
+    border-right: 3px solid var(--retro-white);
+}
+
+.boss-hp-text {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10px;
+    color: var(--retro-white);
+    text-shadow: 2px 2px 0 var(--retro-dark);
+    z-index: 1;
+}
+
+.boss-content {
+    margin-top: 15px;
+}
+
+.boss-quote {
+    margin-top: 15px;
+    padding: 15px;
+    background: rgba(255, 0, 64, 0.1);
+    border-left: 4px solid var(--retro-red);
+    font-size: 9px;
+    color: var(--retro-white);
+    font-style: italic;
+}
+
+/* Achievement Grid */
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.achievement-badge {
+    background: var(--retro-dark);
+    border: 3px solid var(--retro-border);
+    padding: 15px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.achievement-badge.unlocked {
+    border-color: var(--retro-green);
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.5);
+    animation: badge-glow 2s ease-in-out infinite;
+}
+
+@keyframes badge-glow {
+    0%, 100% { box-shadow: 0 0 15px rgba(0, 255, 65, 0.5); }
+    50% { box-shadow: 0 0 25px rgba(0, 255, 65, 0.8); }
+}
+
+.badge-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+    image-rendering: pixelated;
+}
+
+.badge-name {
+    font-size: 9px;
+    color: var(--retro-white);
+}
+
+/* Level Up */
+.level-up {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(255, 215, 0, 0.1);
+    border: 3px solid var(--retro-yellow);
+}
+
+.level-up-icon {
+    font-size: 40px;
+    color: var(--retro-yellow);
+    animation: level-bounce 1s ease-in-out infinite;
+}
+
+@keyframes level-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.level-up-text {
+    font-size: 10px;
+    color: var(--retro-white);
+    flex: 1;
+}
+
+.level-up-text strong {
+    color: var(--retro-yellow);
+    font-size: 12px;
+}
+
+/* Victory Screen */
+.victory-screen {
+    margin-top: 30px;
+    padding: 30px;
+    background: linear-gradient(135deg, var(--retro-purple) 0%, var(--retro-blue) 100%);
+    border: 4px solid var(--retro-yellow);
+    text-align: center;
+    animation: victory-pulse 2s ease-in-out infinite;
+}
+
+@keyframes victory-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.victory-title {
+    font-size: 20px;
+    color: var(--retro-yellow);
+    margin-bottom: 15px;
+    text-shadow: 3px 3px 0 var(--retro-dark);
+}
+
+.victory-text {
+    font-size: 11px;
+    color: var(--retro-white);
+    line-height: 1.8;
+}
+
+/* Achievement Sidebar */
+.achievement-sidebar {
+    position: fixed;
+    right: 20px;
+    top: 100px;
+    width: 200px;
+    background: var(--retro-bg);
+    border: 3px solid var(--retro-green);
+    padding: 15px;
+    box-shadow: -4px 4px 0 var(--retro-green-dark);
+    z-index: 90;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+}
+
+.achievement-sidebar-title {
+    font-size: 10px;
+    color: var(--retro-yellow);
+    text-align: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--retro-green);
+}
+
+.achievement-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.achievement-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    background: var(--retro-dark);
+    border: 2px solid var(--retro-border);
+    font-size: 8px;
+    transition: all 0.3s;
+}
+
+.achievement-item.unlocked {
+    border-color: var(--retro-green);
+    background: rgba(0, 255, 65, 0.1);
+}
+
+.achievement-item.unlocked .achievement-status {
+    color: var(--retro-green);
+    content: '✓';
+}
+
+.achievement-status {
+    font-size: 12px;
+    color: var(--retro-gray);
+}
+
+.achievement-desc {
+    color: var(--retro-white);
+    flex: 1;
+}
+
+.achievement-item.unlocked .achievement-desc {
+    color: var(--retro-green);
+}
+
+/* Achievement Popup */
+.achievement-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    z-index: 1000;
+    transition: transform 0.3s ease-out;
+    pointer-events: none;
+}
+
+.achievement-popup.show {
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: auto;
+}
+
+.achievement-content {
+    background: var(--retro-bg);
+    border: 4px solid var(--retro-yellow);
+    padding: 30px;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    min-width: 300px;
+    animation: popup-shake 0.5s ease-out;
+}
+
+@keyframes popup-shake {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    25% { transform: translate(-50%, -50%) rotate(-5deg); }
+    75% { transform: translate(-50%, -50%) rotate(5deg); }
+    100% { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+.achievement-icon {
+    font-size: 50px;
+    animation: trophy-spin 1s ease-in-out;
+}
+
+@keyframes trophy-spin {
+    0% { transform: rotate(0deg) scale(0); }
+    50% { transform: rotate(180deg) scale(1.2); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+.achievement-text {
+    text-align: center;
+}
+
+.achievement-title {
+    font-size: 12px;
+    color: var(--retro-yellow);
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 0 var(--retro-dark);
+}
+
+.achievement-name {
+    font-size: 10px;
+    color: var(--retro-white);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--retro-dark);
+    border: 2px solid var(--retro-border);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--retro-green);
+    border: 2px solid var(--retro-dark);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--retro-green-dark);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .main-content {
+        margin-left: 280px;
+        margin-right: 220px;
+    }
+}
+
+@media (max-width: 968px) {
+    .quest-log, .achievement-sidebar {
+        position: relative;
+        width: 100%;
+        left: 0;
+        right: 0;
+        top: 0;
+        margin-bottom: 20px;
+    }
+    
+    .main-content {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+    
+    .hud-header {
+        flex-wrap: wrap;
+    }
+    
+    .hud-center {
+        width: 100%;
+        order: -1;
+    }
+    
+    .retro-title {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    .retro-title {
+        font-size: 10px;
+    }
+    
+    .section-title {
+        font-size: 14px;
+    }
+    
+    .pixel-portrait {
+        flex-direction: column;
+    }
+    
+    .achievement-grid {
+        grid-template-columns: 1fr;
+    }
+}
+

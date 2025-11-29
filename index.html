@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Femmes : Leur Importance dans la Vie | Retro Edition</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Retro HUD Header -->
+    <div class="hud-header">
+        <div class="hud-left">
+            <div class="hud-stat">
+                <span class="hud-label">LEVEL</span>
+                <span class="hud-value" id="current-level">1</span>
+            </div>
+            <div class="hud-stat">
+                <span class="hud-label">XP</span>
+                <span class="hud-value" id="current-xp">0</span>
+            </div>
+        </div>
+        <div class="hud-center">
+            <h1 class="retro-title">FEMMES : LEUR IMPORTANCE</h1>
+        </div>
+        <div class="hud-right">
+            <div class="hud-stat">
+                <span class="hud-label">ACHIEVEMENTS</span>
+                <span class="hud-value" id="achievement-count">0/8</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quest Log Navigation -->
+    <nav class="quest-log">
+        <div class="quest-log-title">📜 QUÊTES</div>
+        <ul class="quest-list">
+            <li class="quest-item" data-quest="intro">
+                <span class="quest-icon">⚪</span>
+                <span class="quest-text">Introduction</span>
+                <span class="quest-status">[ ]</span>
+            </li>
+            <li class="quest-item completed" data-quest="history">
+                <span class="quest-icon">✅</span>
+                <span class="quest-text">Histoire des Pionnières</span>
+                <span class="quest-status">[✓]</span>
+            </li>
+            <li class="quest-item" data-quest="science">
+                <span class="quest-icon">⚪</span>
+                <span class="quest-text">Femmes en Sciences</span>
+                <span class="quest-status">[ ]</span>
+            </li>
+            <li class="quest-item" data-quest="leadership">
+                <span class="quest-icon">⚪</span>
+                <span class="quest-text">Leadership & Pouvoir</span>
+                <span class="quest-status">[ ]</span>
+            </li>
+            <li class="quest-item" data-quest="arts">
+                <span class="quest-icon">⚪</span>
+                <span class="quest-text">Arts & Culture</span>
+                <span class="quest-status">[ ]</span>
+            </li>
+            <li class="quest-item" data-quest="modern">
+                <span class="quest-icon">⚪</span>
+                <span class="quest-text">Époque Moderne</span>
+                <span class="quest-status">[ ]</span>
+            </li>
+            <li class="quest-item" data-quest="conclusion">
+                <span class="quest-icon">⚪</span>
+                <span class="quest-text">Conclusion</span>
+                <span class="quest-status">[ ]</span>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Achievement Popup -->
+    <div class="achievement-popup" id="achievement-popup">
+        <div class="achievement-content">
+            <div class="achievement-icon">🏆</div>
+            <div class="achievement-text">
+                <div class="achievement-title">ACHIEVEMENT UNLOCKED!</div>
+                <div class="achievement-name" id="achievement-name"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Introduction Section -->
+        <section id="intro" class="content-section">
+            <h2 class="section-title">> INTRODUCTION</h2>
+            <div class="retro-box">
+                <p class="retro-text">
+                    Les femmes ont toujours joué un rôle fondamental dans l'histoire de l'humanité. 
+                    Pourtant, leurs contributions ont souvent été invisibilisées ou minimisées. 
+                    Cette page célèbre leur importance à travers un style rétro-gaming qui rend 
+                    hommage à leur parcours et leurs réalisations.
+                </p>
+                <p class="retro-text">
+                    Explorez les différentes sections pour découvrir les femmes qui ont marqué 
+                    l'histoire et continuez à façonner notre monde aujourd'hui.
+                </p>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history" class="content-section achievement-trigger" data-achievement="pioneers">
+            <h2 class="section-title">> HISTOIRE DES PIONNIÈRES</h2>
+            <div class="retro-box">
+                <div class="pixel-portrait">
+                    <div class="portrait-frame">
+                        <div class="portrait-pixel">👩</div>
+                    </div>
+                    <div class="portrait-info">
+                        <h3 class="portrait-name">Marie Curie (1867-1934)</h3>
+                        <p class="retro-text">
+                            Première femme à recevoir un prix Nobel et seule personne à en recevoir 
+                            deux dans deux domaines scientifiques différents (Physique et Chimie). 
+                            Ses recherches sur la radioactivité ont révolutionné la science.
+                        </p>
+                    </div>
+                </div>
+                <div class="pixel-portrait">
+                    <div class="portrait-frame">
+                        <div class="portrait-pixel">👩</div>
+                    </div>
+                    <div class="portrait-info">
+                        <h3 class="portrait-name">Rosa Parks (1913-2005)</h3>
+                        <p class="retro-text">
+                            Figure emblématique du mouvement des droits civiques aux États-Unis. 
+                            Son refus de céder sa place dans un bus a déclenché le boycott de 
+                            Montgomery et marqué un tournant dans la lutte contre la ségrégation.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Science Section -->
+        <section id="science" class="content-section achievement-trigger" data-achievement="scientists">
+            <h2 class="section-title">> FEMMES EN SCIENCES</h2>
+            <div class="retro-box">
+                <div class="stats-hud">
+                    <div class="stat-bar">
+                        <div class="stat-label">Représentation en STEM</div>
+                        <div class="stat-bar-container">
+                            <div class="stat-bar-fill" style="width: 35%"></div>
+                            <span class="stat-bar-text">35%</span>
+                        </div>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="stat-label">Prix Nobel scientifiques</div>
+                        <div class="stat-bar-container">
+                            <div class="stat-bar-fill" style="width: 6%"></div>
+                            <span class="stat-bar-text">6%</span>
+                        </div>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="stat-label">Progression depuis 1900</div>
+                        <div class="stat-bar-container">
+                            <div class="stat-bar-fill progress-animated" style="width: 75%"></div>
+                            <span class="stat-bar-text">+75%</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="retro-text">
+                    Malgré les obstacles, les femmes continuent de faire des découvertes majeures 
+                    dans tous les domaines scientifiques. De Katherine Johnson (mathématiques de la NASA) 
+                    à Tu Youyou (prix Nobel de médecine), elles prouvent que la science n'a pas de genre.
+                </p>
+            </div>
+        </section>
+
+        <!-- Leadership Section -->
+        <section id="leadership" class="content-section achievement-trigger" data-achievement="leaders">
+            <h2 class="section-title">> LEADERSHIP & POUVOIR</h2>
+            <div class="retro-box">
+                <div class="boss-battle">
+                    <div class="boss-header">
+                        <div class="boss-name">BARRIÈRE DU PLAFOND DE VERRE</div>
+                        <div class="boss-hp-bar">
+                            <div class="boss-hp-fill" style="width: 60%"></div>
+                            <span class="boss-hp-text">HP: 60/100</span>
+                        </div>
+                    </div>
+                    <div class="boss-content">
+                        <p class="retro-text">
+                            Les femmes dirigeantes continuent de briser les barrières. 
+                            Angela Merkel, Jacinda Ardern, Kamala Harris... 
+                            Elles prouvent que le leadership n'a pas de genre.
+                        </p>
+                        <div class="boss-quote">
+                            "Le leadership n'est pas une question de genre, mais de vision et de courage."
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Arts Section -->
+        <section id="arts" class="content-section achievement-trigger" data-achievement="artists">
+            <h2 class="section-title">> ARTS & CULTURE</h2>
+            <div class="retro-box">
+                <div class="achievement-grid">
+                    <div class="achievement-badge unlocked">
+                        <div class="badge-icon">🎨</div>
+                        <div class="badge-name">Frida Kahlo</div>
+                    </div>
+                    <div class="achievement-badge unlocked">
+                        <div class="badge-icon">📚</div>
+                        <div class="badge-name">Simone de Beauvoir</div>
+                    </div>
+                    <div class="achievement-badge unlocked">
+                        <div class="badge-icon">🎭</div>
+                        <div class="badge-name">Maya Angelou</div>
+                    </div>
+                    <div class="achievement-badge unlocked">
+                        <div class="badge-icon">🎵</div>
+                        <div class="badge-name">Billie Holiday</div>
+                    </div>
+                </div>
+                <p class="retro-text">
+                    Les femmes artistes ont toujours utilisé leur créativité pour exprimer leurs 
+                    expériences et défier les normes. Leur art continue d'inspirer et de transformer 
+                    notre compréhension du monde.
+                </p>
+            </div>
+        </section>
+
+        <!-- Modern Era Section -->
+        <section id="modern" class="content-section achievement-trigger" data-achievement="modern">
+            <h2 class="section-title">> ÉPOQUE MODERNE</h2>
+            <div class="retro-box">
+                <p class="retro-text">
+                    Aujourd'hui, les femmes continuent de repousser les limites dans tous les domaines : 
+                    technologie, sport, politique, entrepreneuriat... Leur impact est visible partout.
+                </p>
+                <div class="level-up">
+                    <div class="level-up-icon">⬆</div>
+                    <div class="level-up-text">
+                        <strong>LEVEL UP!</strong><br>
+                        Les nouvelles générations de femmes repoussent encore plus loin les limites.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion Section -->
+        <section id="conclusion" class="content-section achievement-trigger" data-achievement="complete">
+            <h2 class="section-title">> CONCLUSION</h2>
+            <div class="retro-box">
+                <p class="retro-text">
+                    L'importance des femmes dans la vie ne peut être sous-estimée. Elles sont 
+                    mères, scientifiques, artistes, leaders, innovatrices... Leur contribution 
+                    est essentielle à l'équilibre et au progrès de notre société.
+                </p>
+                <div class="victory-screen">
+                    <div class="victory-title">MISSION ACCOMPLIE!</div>
+                    <div class="victory-text">
+                        Vous avez exploré l'importance des femmes à travers l'histoire.<br>
+                        Continuez à célébrer et soutenir leur contribution!
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Achievement Sidebar -->
+    <aside class="achievement-sidebar">
+        <div class="achievement-sidebar-title">🏆 ACHIEVEMENTS</div>
+        <div class="achievement-list">
+            <div class="achievement-item" data-achievement="pioneers">
+                <span class="achievement-status">⚪</span>
+                <span class="achievement-desc">Pionnières Découvertes</span>
+            </div>
+            <div class="achievement-item" data-achievement="scientists">
+                <span class="achievement-status">⚪</span>
+                <span class="achievement-desc">Sciences Explorées</span>
+            </div>
+            <div class="achievement-item" data-achievement="leaders">
+                <span class="achievement-status">⚪</span>
+                <span class="achievement-desc">Leadership Découvert</span>
+            </div>
+            <div class="achievement-item" data-achievement="artists">
+                <span class="achievement-status">⚪</span>
+                <span class="achievement-desc">Arts Appréciés</span>
+            </div>
+            <div class="achievement-item" data-achievement="modern">
+                <span class="achievement-status">⚪</span>
+                <span class="achievement-desc">Époque Moderne</span>
+            </div>
+            <div class="achievement-item" data-achievement="complete">
+                <span class="achievement-status">⚪</span>
+                <span class="achievement-desc">Mission Complétée</span>
+            </div>
+        </div>
+    </aside>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
