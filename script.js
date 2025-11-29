@@ -305,29 +305,111 @@ function initializeMobileMenu() {
     const menuToggle = document.getElementById('mobile-menu-toggle');
     const questLog = document.getElementById('quest-log');
     const achievementSidebar = document.getElementById('achievement-sidebar');
+    const navQuests = document.getElementById('mobile-nav-quests');
+    const navAchievements = document.getElementById('mobile-nav-achievements');
+    const navTop = document.getElementById('mobile-nav-top');
+    let menuOpen = false;
+    
+    function toggleQuestMenu() {
+        menuOpen = !menuOpen;
+        if (menuToggle) menuToggle.classList.toggle('active');
+        if (questLog) questLog.classList.toggle('active');
+        if (achievementSidebar) achievementSidebar.classList.remove('active');
+        if (navQuests) navQuests.classList.toggle('active');
+        if (navAchievements) navAchievements.classList.remove('active');
+    }
+
+    function toggleAchievementMenu() {
+        menuOpen = !menuOpen;
+        if (menuToggle) menuToggle.classList.toggle('active');
+        if (achievementSidebar) achievementSidebar.classList.toggle('active');
+        if (questLog) questLog.classList.remove('active');
+        if (navAchievements) navAchievements.classList.toggle('active');
+        if (navQuests) navQuests.classList.remove('active');
+    }
+
+    function closeMenus() {
+        menuOpen = false;
+        if (menuToggle) menuToggle.classList.remove('active');
+        if (questLog) questLog.classList.remove('active');
+        if (achievementSidebar) achievementSidebar.classList.remove('active');
+        if (navQuests) navQuests.classList.remove('active');
+        if (navAchievements) navAchievements.classList.remove('active');
+    }
     
     if (menuToggle && questLog) {
-        menuToggle.addEventListener('click', () => {
-            menuToggle.classList.toggle('active');
-            questLog.classList.toggle('active');
-            if (achievementSidebar) {
-                achievementSidebar.classList.toggle('active');
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleQuestMenu();
+        });
+    }
+
+    if (navQuests) {
+        navQuests.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (questLog && questLog.classList.contains('active')) {
+                closeMenus();
+            } else {
+                toggleQuestMenu();
             }
         });
     }
+
+    if (navAchievements) {
+        navAchievements.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (achievementSidebar && achievementSidebar.classList.contains('active')) {
+                closeMenus();
+            } else {
+                toggleAchievementMenu();
+            }
+        });
+    }
+
+    if (navTop) {
+        navTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            closeMenus();
+        });
+    }
     
-    // Close menu when clicking outside
+    // Close menu when clicking outside or on quest item
     document.addEventListener('click', (e) => {
-        if (menuToggle && questLog && achievementSidebar) {
-            if (!menuToggle.contains(e.target) && 
-                !questLog.contains(e.target) && 
-                !achievementSidebar.contains(e.target)) {
-                menuToggle.classList.remove('active');
-                questLog.classList.remove('active');
-                achievementSidebar.classList.remove('active');
+        if (menuOpen && menuToggle && questLog && achievementSidebar) {
+            const isClickInside = questLog.contains(e.target) || 
+                                 achievementSidebar.contains(e.target) ||
+                                 menuToggle.contains(e.target) ||
+                                 navQuests?.contains(e.target) ||
+                                 navAchievements?.contains(e.target);
+            
+            if (!isClickInside) {
+                closeMenus();
             }
         }
     });
+
+    // Close menu when clicking on quest item (mobile)
+    if (questLog) {
+        const questItems = questLog.querySelectorAll('.quest-item');
+        questItems.forEach(item => {
+            item.addEventListener('click', () => {
+                if (window.innerWidth <= 968) {
+                    setTimeout(closeMenus, 300); // Delay to allow scroll
+                }
+            });
+        });
+    }
+
+    // Close menus on scroll (mobile)
+    let scrollTimeout;
+    window.addEventListener('scroll', () => {
+        if (window.innerWidth <= 968 && menuOpen) {
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                closeMenus();
+            }, 500);
+        }
+    }, { passive: true });
 }
 
 // Boss Battle
