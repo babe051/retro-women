@@ -7,13 +7,32 @@ const achievements = {
     leaders: { name: 'Leadership Découvert', xp: 100 },
     artists: { name: 'Arts Appréciés', xp: 100 },
     modern: { name: 'Époque Moderne', xp: 100 },
-    complete: { name: 'Mission Complétée', xp: 200 }
+    complete: { name: 'Mission Complétée', xp: 200 },
+    'speed-reader': { name: 'Lecteur Rapide', xp: 150 },
+    explorer: { name: 'Explorateur', xp: 150 },
+    'boss-defeated': { name: 'Boss Vaincu', xp: 200 },
+    completionist: { name: 'Completionniste', xp: 300 }
 };
 
 let unlockedAchievements = new Set();
 let currentXP = 0;
 let currentLevel = 1;
 const xpPerLevel = 300;
+let soundEnabled = true;
+let startTime = Date.now();
+let questsClicked = new Set();
+let bossHP = 100;
+let bossQuotes = [
+    { text: "Les femmes ne peuvent pas diriger!", hp: 20 },
+    { text: "Le leadership est un domaine masculin!", hp: 15 },
+    { text: "Les femmes manquent de compétences!", hp: 15 },
+    { text: "Le plafond de verre est trop solide!", hp: 10 },
+    { text: "Les préjugés sont trop ancrés!", hp: 10 },
+    { text: "L'inégalité persiste!", hp: 10 },
+    { text: "Les barrières sont infranchissables!", hp: 10 },
+    { text: "Les femmes ne sont pas assez fortes!", hp: 10 }
+];
+let bossQuotesShown = 0;
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
@@ -21,6 +40,12 @@ document.addEventListener('DOMContentLoaded', () => {
     initializeAchievements();
     initializeScrollDetection();
     initializeStats();
+    initializeSoundToggle();
+    initializeProgressBar();
+    initializeMobileMenu();
+    initializeBossBattle();
+    checkSpeedReader();
+    checkExplorer();
 });
 
 // Quest Log Navigation
@@ -32,10 +57,34 @@ function initializeQuestLog() {
             const questId = item.dataset.quest;
             const section = document.getElementById(questId);
             if (section) {
+                questsClicked.add(questId);
+                checkExplorer();
                 section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                
+                // Add transition effect
+                addScreenTransition(() => {
+                    // Transition complete
+                });
             }
         });
     });
+}
+
+// Screen Transition Effect
+function addScreenTransition(callback) {
+    let transition = document.getElementById('screen-transition');
+    if (!transition) {
+        transition = document.createElement('div');
+        transition.id = 'screen-transition';
+        transition.className = 'screen-transition';
+        document.body.appendChild(transition);
+    }
+    
+    transition.classList.add('active');
+    setTimeout(() => {
+        transition.classList.remove('active');
+        if (callback) callback();
+    }, 300);
 }
 
 // Achievement System
@@ -79,6 +128,9 @@ function unlockAchievement(achievementId, showPopup = true) {
     // Save to localStorage
     localStorage.setItem('unlockedAchievements', JSON.stringify(Array.from(unlockedAchievements)));
     
+    // Check completionist
+    checkCompletionist();
+    
     // Show popup
     if (showPopup) {
         showAchievementPopup(achievement.name);
@@ -104,6 +156,8 @@ function showAchievementPopup(achievementName) {
 }
 
 function playAchievementSound() {
+    if (!soundEnabled) return;
+    
     // Create a simple retro beep sound using Web Audio API
     try {
         const audioContext = new (window.AudioContext || window.webkitAudioContext)();
@@ -155,6 +209,8 @@ function levelUp(newLevel) {
 }
 
 function playLevelUpSound() {
+    if (!soundEnabled) return;
+    
     try {
         const audioContext = new (window.AudioContext || window.webkitAudioContext)();
         
@@ -179,6 +235,227 @@ function playLevelUpSound() {
     }
 }
 
+// Sound Toggle
+function initializeSoundToggle() {
+    const soundToggle = document.getElementById('sound-toggle');
+    if (soundToggle) {
+        const savedSound = localStorage.getItem('soundEnabled');
+        if (savedSound !== null) {
+            soundEnabled = savedSound === 'true';
+        }
+        updateSoundToggleUI();
+        
+        soundToggle.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            localStorage.setItem('soundEnabled', soundEnabled.toString());
+            updateSoundToggleUI();
+        });
+    }
+}
+
+function updateSoundToggleUI() {
+    const soundToggle = document.getElementById('sound-toggle');
+    if (soundToggle) {
+        if (soundEnabled) {
+            soundToggle.classList.remove('muted');
+        } else {
+            soundToggle.classList.add('muted');
+        }
+    }
+}
+
+// Progress Bar
+function initializeProgressBar() {
+    updateProgressBar();
+    
+    // Update progress on scroll
+    let lastScrollTop = 0;
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        if (Math.abs(scrollTop - lastScrollTop) > 50) {
+            updateProgressBar();
+            lastScrollTop = scrollTop;
+        }
+    }, { passive: true });
+}
+
+function updateProgressBar() {
+    const windowHeight = window.innerHeight;
+    const documentHeight = document.documentElement.scrollHeight;
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    
+    const scrollableHeight = documentHeight - windowHeight;
+    const scrolled = scrollTop;
+    const progress = scrollableHeight > 0 ? (scrolled / scrollableHeight) * 100 : 0;
+    
+    const progressBar = document.getElementById('global-progress-bar');
+    const progressText = document.getElementById('progress-text');
+    
+    if (progressBar) {
+        progressBar.style.width = Math.min(100, Math.max(0, progress)) + '%';
+    }
+    
+    if (progressText) {
+        progressText.textContent = Math.round(Math.min(100, Math.max(0, progress))) + '%';
+    }
+}
+
+// Mobile Menu
+function initializeMobileMenu() {
+    const menuToggle = document.getElementById('mobile-menu-toggle');
+    const questLog = document.getElementById('quest-log');
+    const achievementSidebar = document.getElementById('achievement-sidebar');
+    
+    if (menuToggle && questLog) {
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            questLog.classList.toggle('active');
+            if (achievementSidebar) {
+                achievementSidebar.classList.toggle('active');
+            }
+        });
+    }
+    
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+        if (menuToggle && questLog && achievementSidebar) {
+            if (!menuToggle.contains(e.target) && 
+                !questLog.contains(e.target) && 
+                !achievementSidebar.contains(e.target)) {
+                menuToggle.classList.remove('active');
+                questLog.classList.remove('active');
+                achievementSidebar.classList.remove('active');
+            }
+        }
+    });
+}
+
+// Boss Battle
+function initializeBossBattle() {
+    const bossSection = document.querySelector('.boss-section');
+    if (!bossSection) return;
+    
+    const initialHP = parseInt(bossSection.dataset.bossHp) || 100;
+    bossHP = initialHP;
+    
+    // Update boss HP as user scrolls through leadership section
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const scrollProgress = calculateScrollProgress(entry.target);
+                updateBossHP(scrollProgress);
+            }
+        });
+    }, {
+        root: null,
+        rootMargin: '0px',
+        threshold: [0, 0.25, 0.5, 0.75, 1]
+    });
+    
+    observer.observe(bossSection);
+    
+    // Also update on scroll within section
+    let lastScrollY = window.scrollY;
+    window.addEventListener('scroll', () => {
+        const currentScrollY = window.scrollY;
+        if (Math.abs(currentScrollY - lastScrollY) > 100) {
+            const rect = bossSection.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                const scrollProgress = calculateScrollProgress(bossSection);
+                updateBossHP(scrollProgress);
+            }
+            lastScrollY = currentScrollY;
+        }
+    }, { passive: true });
+}
+
+function calculateScrollProgress(element) {
+    const rect = element.getBoundingClientRect();
+    const windowHeight = window.innerHeight;
+    const elementTop = rect.top;
+    const elementHeight = rect.height;
+    
+    // Calculate how much of the element has been scrolled through
+    const scrolled = Math.max(0, windowHeight - elementTop);
+    const total = elementHeight + windowHeight;
+    return Math.min(1, Math.max(0, scrolled / total));
+}
+
+function updateBossHP(scrollProgress) {
+    const newHP = Math.max(0, Math.min(100, 100 - (scrollProgress * 100)));
+    
+    if (Math.abs(bossHP - newHP) > 5) { // Only update if significant change
+        bossHP = newHP;
+        
+        const hpFill = document.getElementById('boss-hp-fill');
+        const hpText = document.getElementById('boss-hp-text');
+        
+        if (hpFill) {
+            hpFill.style.width = bossHP + '%';
+        }
+        
+        if (hpText) {
+            hpText.textContent = `HP: ${Math.round(bossHP)}/100`;
+        }
+        
+        // Show quotes as "attacks" when HP decreases
+        const quoteIndex = Math.floor((100 - bossHP) / 12.5);
+        if (quoteIndex > bossQuotesShown && quoteIndex < bossQuotes.length) {
+            showBossQuote(bossQuotes[quoteIndex]);
+            bossQuotesShown = quoteIndex;
+        }
+        
+        // Check if boss is defeated
+        if (bossHP <= 10 && !unlockedAchievements.has('boss-defeated')) {
+            unlockAchievement('boss-defeated');
+        }
+    }
+}
+
+function showBossQuote(quote) {
+    const attacksContainer = document.getElementById('boss-attacks');
+    if (!attacksContainer) return;
+    
+    const quoteElement = document.createElement('div');
+    quoteElement.className = 'boss-attack-quote';
+    quoteElement.textContent = quote.text;
+    
+    attacksContainer.appendChild(quoteElement);
+    
+    // Remove old quotes if too many
+    const quotes = attacksContainer.querySelectorAll('.boss-attack-quote');
+    if (quotes.length > 3) {
+        quotes[0].remove();
+    }
+}
+
+// Speed Reader Achievement
+function checkSpeedReader() {
+    const timeElapsed = (Date.now() - startTime) / 1000; // seconds
+    const sections = document.querySelectorAll('.achievement-trigger');
+    
+    // If user completes all sections in less than 2 minutes
+    if (unlockedAchievements.size >= 5 && timeElapsed < 120) {
+        unlockAchievement('speed-reader');
+    }
+}
+
+// Explorer Achievement
+function checkExplorer() {
+    const totalQuests = document.querySelectorAll('.quest-item').length;
+    if (questsClicked.size >= totalQuests - 1) { // All except intro
+        unlockAchievement('explorer');
+    }
+}
+
+// Completionist Achievement
+function checkCompletionist() {
+    const totalAchievements = Object.keys(achievements).length;
+    if (unlockedAchievements.size >= totalAchievements - 1) { // All except completionist itself
+        unlockAchievement('completionist');
+    }
+}
+
 function updateXPDisplay() {
     const xpElement = document.getElementById('current-xp');
     if (xpElement) {
@@ -192,6 +469,9 @@ function updateAchievementCount() {
         const total = Object.keys(achievements).length;
         countElement.textContent = `${unlockedAchievements.size}/${total}`;
     }
+    
+    // Update progress bar based on achievements
+    updateProgressBar();
 }
 
 // Scroll Detection for Achievements
@@ -226,13 +506,18 @@ function updateQuestStatus(sectionId) {
     const questItem = document.querySelector(`[data-quest="${sectionId}"]`);
     if (questItem && !questItem.classList.contains('completed')) {
         questItem.classList.add('completed');
-        questItem.querySelector('.quest-icon').textContent = '✅';
-        questItem.querySelector('.quest-status').textContent = '[✓]';
+        const icon = questItem.querySelector('.quest-icon');
+        const status = questItem.querySelector('.quest-status');
+        if (icon) icon.textContent = '✅';
+        if (status) status.textContent = '[✓]';
         
         // Save completed quests
         const completedQuests = Array.from(document.querySelectorAll('.quest-item.completed'))
             .map(item => item.dataset.quest);
         localStorage.setItem('completedQuests', JSON.stringify(completedQuests));
+        
+        // Update progress
+        updateProgressBar();
     }
 }
 
@@ -301,12 +586,22 @@ document.addEventListener('DOMContentLoaded', () => {
             levelElement.textContent = currentLevel;
         }
     }
+    
+    // Load quests clicked
+    const savedQuests = localStorage.getItem('questsClicked');
+    if (savedQuests) {
+        questsClicked = new Set(JSON.parse(savedQuests));
+    }
+    
+    // Update progress bar on load
+    setTimeout(updateProgressBar, 100);
 });
 
 // Save XP and level periodically
 setInterval(() => {
     localStorage.setItem('currentXP', currentXP.toString());
     localStorage.setItem('currentLevel', currentLevel.toString());
+    localStorage.setItem('questsClicked', JSON.stringify(Array.from(questsClicked)));
 }, 5000);
 
 // Add smooth scrolling behavior

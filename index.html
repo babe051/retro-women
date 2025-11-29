@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez l'importance des femmes à travers l'histoire avec un style rétro-gaming unique. Explorez les réalisations des femmes pionnières, scientifiques, leaders et artistes.">
     <title>Femmes : Leur Importance dans la Vie | Retro Edition</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,6 +11,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- Progress Bar -->
+    <div class="global-progress">
+        <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="global-progress-bar"></div>
+            <span class="progress-bar-text" id="progress-text">0%</span>
+        </div>
+    </div>
+
     <!-- Retro HUD Header -->
     <div class="hud-header">
         <div class="hud-left">
@@ -21,6 +30,9 @@
                 <span class="hud-label">XP</span>
                 <span class="hud-value" id="current-xp">0</span>
             </div>
+            <button class="sound-toggle" id="sound-toggle" title="Toggle Sound">
+                <span class="sound-icon">🔊</span>
+            </button>
         </div>
         <div class="hud-center">
             <h1 class="retro-title">FEMMES : LEUR IMPORTANCE</h1>
@@ -28,13 +40,20 @@
         <div class="hud-right">
             <div class="hud-stat">
                 <span class="hud-label">ACHIEVEMENTS</span>
-                <span class="hud-value" id="achievement-count">0/8</span>
+                <span class="hud-value" id="achievement-count">0/10</span>
             </div>
         </div>
     </div>
 
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
     <!-- Quest Log Navigation -->
-    <nav class="quest-log">
+    <nav class="quest-log" id="quest-log">
         <div class="quest-log-title">📜 QUÊTES</div>
         <ul class="quest-list">
             <li class="quest-item" data-quest="intro">
@@ -42,10 +61,10 @@
                 <span class="quest-text">Introduction</span>
                 <span class="quest-status">[ ]</span>
             </li>
-            <li class="quest-item completed" data-quest="history">
-                <span class="quest-icon">✅</span>
+            <li class="quest-item" data-quest="history">
+                <span class="quest-icon">⚪</span>
                 <span class="quest-text">Histoire des Pionnières</span>
-                <span class="quest-status">[✓]</span>
+                <span class="quest-status">[ ]</span>
             </li>
             <li class="quest-item" data-quest="science">
                 <span class="quest-icon">⚪</span>
@@ -109,9 +128,14 @@
         <section id="history" class="content-section achievement-trigger" data-achievement="pioneers">
             <h2 class="section-title">> HISTOIRE DES PIONNIÈRES</h2>
             <div class="retro-box">
+                <div class="section-transition">
+                    <div class="transition-text">PREVIOUSLY ON...</div>
+                    <div class="transition-subtitle">Les femmes qui ont ouvert la voie</div>
+                </div>
+                
                 <div class="pixel-portrait">
-                    <div class="portrait-frame">
-                        <div class="portrait-pixel">👩</div>
+                    <div class="portrait-frame portrait-scientist">
+                        <div class="portrait-pixel">🔬</div>
                     </div>
                     <div class="portrait-info">
                         <h3 class="portrait-name">Marie Curie (1867-1934)</h3>
@@ -120,11 +144,18 @@
                             deux dans deux domaines scientifiques différents (Physique et Chimie). 
                             Ses recherches sur la radioactivité ont révolutionné la science.
                         </p>
+                        <div class="quote-dialog">
+                            <div class="dialog-arrow">▼</div>
+                            <div class="dialog-content">
+                                "Rien dans la vie n'est à craindre, tout est à comprendre."
+                            </div>
+                        </div>
                     </div>
                 </div>
+                
                 <div class="pixel-portrait">
-                    <div class="portrait-frame">
-                        <div class="portrait-pixel">👩</div>
+                    <div class="portrait-frame portrait-activist">
+                        <div class="portrait-pixel">✊</div>
                     </div>
                     <div class="portrait-info">
                         <h3 class="portrait-name">Rosa Parks (1913-2005)</h3>
@@ -133,6 +164,32 @@
                             Son refus de céder sa place dans un bus a déclenché le boycott de 
                             Montgomery et marqué un tournant dans la lutte contre la ségrégation.
                         </p>
+                        <div class="quote-dialog">
+                            <div class="dialog-arrow">▼</div>
+                            <div class="dialog-content">
+                                "Je n'ai pas bougé parce que j'étais fatiguée. J'étais fatiguée de céder."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pixel-portrait">
+                    <div class="portrait-frame portrait-aviator">
+                        <div class="portrait-pixel">✈</div>
+                    </div>
+                    <div class="portrait-info">
+                        <h3 class="portrait-name">Amelia Earhart (1897-1937)</h3>
+                        <p class="retro-text">
+                            Première femme à traverser l'océan Atlantique en avion en solo. 
+                            Elle a brisé de nombreux records d'aviation et inspiré des générations 
+                            de femmes à poursuivre leurs rêves malgré les obstacles.
+                        </p>
+                        <div class="quote-dialog">
+                            <div class="dialog-arrow">▼</div>
+                            <div class="dialog-content">
+                                "L'aventure vaut la peine en elle-même."
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -142,6 +199,11 @@
         <section id="science" class="content-section achievement-trigger" data-achievement="scientists">
             <h2 class="section-title">> FEMMES EN SCIENCES</h2>
             <div class="retro-box">
+                <div class="section-transition">
+                    <div class="transition-text">LEVEL 2 UNLOCKED</div>
+                    <div class="transition-subtitle">Les scientifiques qui changent le monde</div>
+                </div>
+
                 <div class="stats-hud">
                     <div class="stat-bar">
                         <div class="stat-label">Représentation en STEM</div>
@@ -165,34 +227,106 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="pixel-portrait">
+                    <div class="portrait-frame portrait-mathematician">
+                        <div class="portrait-pixel">🧮</div>
+                    </div>
+                    <div class="portrait-info">
+                        <h3 class="portrait-name">Katherine Johnson (1918-2020)</h3>
+                        <p class="retro-text">
+                            Mathématicienne de la NASA dont les calculs ont été essentiels pour les 
+                            missions spatiales, notamment Apollo 11. Son travail a permis aux 
+                            astronautes d'aller sur la Lune et de revenir en toute sécurité.
+                        </p>
+                        <div class="quote-dialog">
+                            <div class="dialog-arrow">▼</div>
+                            <div class="dialog-content">
+                                "Les filles sont capables de faire tout ce que les garçons font."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pixel-portrait">
+                    <div class="portrait-frame portrait-medical">
+                        <div class="portrait-pixel">💊</div>
+                    </div>
+                    <div class="portrait-info">
+                        <h3 class="portrait-name">Tu Youyou (1930-)</h3>
+                        <p class="retro-text">
+                            Pharmacologue chinoise qui a découvert l'artémisinine, un traitement 
+                            contre le paludisme qui a sauvé des millions de vies. Prix Nobel de 
+                            médecine en 2015, première Chinoise à recevoir ce prix.
+                        </p>
+                        <div class="quote-dialog">
+                            <div class="dialog-arrow">▼</div>
+                            <div class="dialog-content">
+                                "La recherche scientifique doit être au service de l'humanité."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <p class="retro-text">
                     Malgré les obstacles, les femmes continuent de faire des découvertes majeures 
-                    dans tous les domaines scientifiques. De Katherine Johnson (mathématiques de la NASA) 
-                    à Tu Youyou (prix Nobel de médecine), elles prouvent que la science n'a pas de genre.
+                    dans tous les domaines scientifiques. Elles prouvent que la science n'a pas de genre.
                 </p>
             </div>
         </section>
 
         <!-- Leadership Section -->
-        <section id="leadership" class="content-section achievement-trigger" data-achievement="leaders">
+        <section id="leadership" class="content-section achievement-trigger boss-section" data-achievement="leaders" data-boss-hp="100">
             <h2 class="section-title">> LEADERSHIP & POUVOIR</h2>
             <div class="retro-box">
+                <div class="section-transition">
+                    <div class="transition-text">BOSS BATTLE</div>
+                    <div class="transition-subtitle">Affrontez les barrières</div>
+                </div>
+
                 <div class="boss-battle">
                     <div class="boss-header">
                         <div class="boss-name">BARRIÈRE DU PLAFOND DE VERRE</div>
                         <div class="boss-hp-bar">
-                            <div class="boss-hp-fill" style="width: 60%"></div>
-                            <span class="boss-hp-text">HP: 60/100</span>
+                            <div class="boss-hp-fill" id="boss-hp-fill" style="width: 100%"></div>
+                            <span class="boss-hp-text" id="boss-hp-text">HP: 100/100</span>
                         </div>
                     </div>
                     <div class="boss-content">
                         <p class="retro-text">
                             Les femmes dirigeantes continuent de briser les barrières. 
-                            Angela Merkel, Jacinda Ardern, Kamala Harris... 
-                            Elles prouvent que le leadership n'a pas de genre.
+                            Découvrez leurs histoires pour affaiblir ce boss!
                         </p>
-                        <div class="boss-quote">
-                            "Le leadership n'est pas une question de genre, mais de vision et de courage."
+                        
+                        <div class="boss-attacks" id="boss-attacks">
+                            <!-- Quotes will appear here as "attacks" -->
+                        </div>
+
+                        <div class="pixel-portrait">
+                            <div class="portrait-frame portrait-leader">
+                                <div class="portrait-pixel">👑</div>
+                            </div>
+                            <div class="portrait-info">
+                                <h3 class="portrait-name">Angela Merkel (1954-)</h3>
+                                <p class="retro-text">
+                                    Première femme chancelière d'Allemagne, elle a dirigé le pays 
+                                    pendant 16 ans et a été une figure centrale de la politique européenne.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="pixel-portrait">
+                            <div class="portrait-frame portrait-leader">
+                                <div class="portrait-pixel">🌟</div>
+                            </div>
+                            <div class="portrait-info">
+                                <h3 class="portrait-name">Jacinda Ardern (1980-)</h3>
+                                <p class="retro-text">
+                                    Première ministre de Nouvelle-Zélande, connue pour son leadership 
+                                    empathique et sa gestion de crise. Plus jeune cheffe de gouvernement 
+                                    au monde lors de son élection.
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -203,6 +337,11 @@
         <section id="arts" class="content-section achievement-trigger" data-achievement="artists">
             <h2 class="section-title">> ARTS & CULTURE</h2>
             <div class="retro-box">
+                <div class="section-transition">
+                    <div class="transition-text">NEW AREA DISCOVERED</div>
+                    <div class="transition-subtitle">L'art comme expression de liberté</div>
+                </div>
+
                 <div class="achievement-grid">
                     <div class="achievement-badge unlocked">
                         <div class="badge-icon">🎨</div>
@@ -221,6 +360,47 @@
                         <div class="badge-name">Billie Holiday</div>
                     </div>
                 </div>
+
+                <div class="pixel-portrait">
+                    <div class="portrait-frame portrait-artist">
+                        <div class="portrait-pixel">🎨</div>
+                    </div>
+                    <div class="portrait-info">
+                        <h3 class="portrait-name">Frida Kahlo (1907-1954)</h3>
+                        <p class="retro-text">
+                            Artiste mexicaine célèbre pour ses autoportraits surréalistes. 
+                            Son œuvre explore l'identité, le genre, la classe et la race dans 
+                            la société mexicaine post-révolutionnaire.
+                        </p>
+                        <div class="quote-dialog">
+                            <div class="dialog-arrow">▼</div>
+                            <div class="dialog-content">
+                                "Je peins ma propre réalité."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pixel-portrait">
+                    <div class="portrait-frame portrait-writer">
+                        <div class="portrait-pixel">✍</div>
+                    </div>
+                    <div class="portrait-info">
+                        <h3 class="portrait-name">Maya Angelou (1928-2014)</h3>
+                        <p class="retro-text">
+                            Poétesse, mémorialiste et militante des droits civiques. Son autobiographie 
+                            "Je sais pourquoi l'oiseau en cage chante" est devenue un classique de 
+                            la littérature américaine.
+                        </p>
+                        <div class="quote-dialog">
+                            <div class="dialog-arrow">▼</div>
+                            <div class="dialog-content">
+                                "Je peux être changée par ce qui m'arrive, mais je refuse d'être réduite par cela."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <p class="retro-text">
                     Les femmes artistes ont toujours utilisé leur créativité pour exprimer leurs 
                     expériences et défier les normes. Leur art continue d'inspirer et de transformer 
@@ -233,10 +413,36 @@
         <section id="modern" class="content-section achievement-trigger" data-achievement="modern">
             <h2 class="section-title">> ÉPOQUE MODERNE</h2>
             <div class="retro-box">
+                <div class="section-transition">
+                    <div class="transition-text">FINAL LEVEL</div>
+                    <div class="transition-subtitle">Les femmes d'aujourd'hui</div>
+                </div>
+
                 <p class="retro-text">
                     Aujourd'hui, les femmes continuent de repousser les limites dans tous les domaines : 
                     technologie, sport, politique, entrepreneuriat... Leur impact est visible partout.
                 </p>
+
+                <div class="pixel-portrait">
+                    <div class="portrait-frame portrait-tech">
+                        <div class="portrait-pixel">💻</div>
+                    </div>
+                    <div class="portrait-info">
+                        <h3 class="portrait-name">Gitanjali Rao (2005-)</h3>
+                        <p class="retro-text">
+                            Inventrice et scientifique de 15 ans, première "Kid of the Year" du TIME. 
+                            Elle a développé des technologies pour détecter la contamination de l'eau 
+                            et l'addiction aux opioïdes.
+                        </p>
+                        <div class="quote-dialog">
+                            <div class="dialog-arrow">▼</div>
+                            <div class="dialog-content">
+                                "Ne pas essayer de résoudre un problème, mais essayer de résoudre un problème qui vous passionne."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="level-up">
                     <div class="level-up-icon">⬆</div>
                     <div class="level-up-text">
@@ -268,32 +474,48 @@
     </main>
 
     <!-- Achievement Sidebar -->
-    <aside class="achievement-sidebar">
+    <aside class="achievement-sidebar" id="achievement-sidebar">
         <div class="achievement-sidebar-title">🏆 ACHIEVEMENTS</div>
         <div class="achievement-list">
             <div class="achievement-item" data-achievement="pioneers">
-                <span class="achievement-status">⚪</span>
+                <span class="achievement-icon-custom">🚀</span>
                 <span class="achievement-desc">Pionnières Découvertes</span>
             </div>
             <div class="achievement-item" data-achievement="scientists">
-                <span class="achievement-status">⚪</span>
+                <span class="achievement-icon-custom">🔬</span>
                 <span class="achievement-desc">Sciences Explorées</span>
             </div>
             <div class="achievement-item" data-achievement="leaders">
-                <span class="achievement-status">⚪</span>
+                <span class="achievement-icon-custom">👑</span>
                 <span class="achievement-desc">Leadership Découvert</span>
             </div>
             <div class="achievement-item" data-achievement="artists">
-                <span class="achievement-status">⚪</span>
+                <span class="achievement-icon-custom">🎨</span>
                 <span class="achievement-desc">Arts Appréciés</span>
             </div>
             <div class="achievement-item" data-achievement="modern">
-                <span class="achievement-status">⚪</span>
+                <span class="achievement-icon-custom">💻</span>
                 <span class="achievement-desc">Époque Moderne</span>
             </div>
             <div class="achievement-item" data-achievement="complete">
-                <span class="achievement-status">⚪</span>
+                <span class="achievement-icon-custom">⭐</span>
                 <span class="achievement-desc">Mission Complétée</span>
+            </div>
+            <div class="achievement-item" data-achievement="speed-reader">
+                <span class="achievement-icon-custom">⚡</span>
+                <span class="achievement-desc">Lecteur Rapide</span>
+            </div>
+            <div class="achievement-item" data-achievement="explorer">
+                <span class="achievement-icon-custom">🗺️</span>
+                <span class="achievement-desc">Explorateur</span>
+            </div>
+            <div class="achievement-item" data-achievement="boss-defeated">
+                <span class="achievement-icon-custom">⚔️</span>
+                <span class="achievement-desc">Boss Vaincu</span>
+            </div>
+            <div class="achievement-item" data-achievement="completionist">
+                <span class="achievement-icon-custom">💯</span>
+                <span class="achievement-desc">Completionniste</span>
             </div>
         </div>
     </aside>
