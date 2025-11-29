@@ -29,6 +29,140 @@ body {
     image-rendering: pixelated;
     image-rendering: -moz-crisp-edges;
     image-rendering: crisp-edges;
+    position: relative;
+    -webkit-font-smoothing: none;
+    font-smooth: never;
+}
+
+/* Pixelate all emojis globally */
+body * {
+    -webkit-font-smoothing: none;
+    font-smooth: never;
+}
+
+/* Pixelated Emojis - Apply to ALL emojis */
+.pixel-emoji, .portrait-pixel, .badge-icon, .achievement-icon-custom,
+.mobile-nav-icon, .quest-icon, .achievement-icon, .avatar-face,
+.sound-icon, .portrait-pixel, .boss-attack-quote::before,
+.achievement-icon, .level-up-icon, .quest-icon {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    filter: contrast(1.2) brightness(1.1);
+    display: inline-block;
+    transform: scale(1);
+    transition: transform 0.1s;
+    font-smooth: never;
+    -webkit-font-smoothing: none;
+}
+
+/* Force pixelation on all emoji elements */
+[class*="icon"], [class*="emoji"], [class*="pixel"] {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    -webkit-font-smoothing: none;
+    font-smooth: never;
+}
+
+/* Animated Background */
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1),
+        rgba(0, 0, 0, 0.1) 2px,
+        transparent 2px,
+        transparent 4px
+    );
+    animation: scanline-move 8s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scanline-move {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(4px); }
+}
+
+.pixel-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+    animation: grid-pulse 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes grid-pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+/* Particles Container */
+.particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--retro-green);
+    border-radius: 50%;
+    pointer-events: none;
+    box-shadow: 0 0 6px var(--retro-green);
+    opacity: 1;
+    transition: transform 0.1s ease-out, opacity 0.1s ease-out;
+}
+
+.particle.animating {
+    animation: particle-float 1s ease-out forwards;
+}
+
+@keyframes particle-float {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--vx, 0), var(--vy, -100px)) scale(0);
+    }
+}
+
+.star-particle {
+    background: var(--retro-yellow);
+    box-shadow: 0 0 8px var(--retro-yellow);
+    width: 6px;
+    height: 6px;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
 }
 
 /* Global Progress Bar */
@@ -82,6 +216,7 @@ body {
     top: 6px;
     z-index: 100;
     margin-top: 6px;
+    position: relative;
 }
 
 .hud-left, .hud-right {
@@ -89,6 +224,89 @@ body {
     gap: 20px;
     flex: 1;
     align-items: center;
+}
+
+/* Character Avatar */
+.character-avatar {
+    width: 50px;
+    height: 50px;
+    border: 3px solid var(--retro-green);
+    background: var(--retro-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+    animation: avatar-idle 2s ease-in-out infinite;
+}
+
+@keyframes avatar-idle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+.character-avatar:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.8);
+}
+
+.character-avatar.level-up {
+    animation: avatar-levelup 0.5s ease-out;
+}
+
+@keyframes avatar-levelup {
+    0% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.3) rotate(180deg); }
+    100% { transform: scale(1) rotate(360deg); }
+}
+
+.avatar-face {
+    font-size: 24px;
+    image-rendering: pixelated;
+    filter: contrast(1.2);
+}
+
+.avatar-status {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    width: 12px;
+    height: 12px;
+    background: var(--retro-green);
+    border: 2px solid var(--retro-dark);
+    border-radius: 50%;
+    animation: status-pulse 2s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.2); }
+}
+
+/* Inspiration Bar */
+.inspiration-bar {
+    width: 60px;
+    height: 8px;
+    background: var(--retro-dark);
+    border: 2px solid var(--retro-border);
+    overflow: hidden;
+    position: relative;
+}
+
+.inspiration-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--retro-purple) 0%, var(--retro-blue) 100%);
+    width: 0%;
+    transition: width 0.5s ease-out;
+    box-shadow: 0 0 10px rgba(170, 0, 255, 0.6);
+    animation: inspiration-glow 2s ease-in-out infinite;
+}
+
+@keyframes inspiration-glow {
+    0%, 100% { box-shadow: 0 0 10px rgba(170, 0, 255, 0.6); }
+    50% { box-shadow: 0 0 20px rgba(170, 0, 255, 1); }
 }
 
 .sound-toggle {
@@ -346,6 +564,8 @@ body {
     margin-right: 200px;
     padding: 40px 20px;
     max-width: 900px;
+    position: relative;
+    z-index: 1;
 }
 
 @media (max-width: 968px) {
@@ -435,6 +655,58 @@ body {
     flex-shrink: 0;
     animation: pixel-bounce 2s ease-in-out infinite;
     position: relative;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.clickable-portrait .portrait-frame:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.8);
+    border-color: var(--retro-yellow);
+}
+
+.clickable-portrait .portrait-frame:active {
+    transform: scale(0.95);
+    animation: portrait-click 0.2s ease-out;
+}
+
+@keyframes portrait-click {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+.portrait-glow {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border: 2px solid var(--retro-green);
+    opacity: 0;
+    animation: glow-pulse 2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.clickable-portrait:hover .portrait-glow {
+    opacity: 1;
+}
+
+@keyframes glow-pulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+}
+
+.click-hint {
+    font-size: 7px;
+    color: var(--retro-yellow);
+    animation: hint-blink 1.5s ease-in-out infinite;
+    margin-left: 5px;
+}
+
+@keyframes hint-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
 }
 
 .portrait-frame::before {
@@ -520,6 +792,56 @@ body {
     position: relative;
     box-shadow: 4px 4px 0 var(--retro-yellow);
     font-style: italic;
+    animation: dialog-appear-content 0.3s ease-out;
+}
+
+.quote-dialog.hidden {
+    display: none;
+}
+
+.quote-dialog:not(.hidden) {
+    display: block;
+    animation: dialog-slide-in 0.4s ease-out;
+}
+
+@keyframes dialog-slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dialog-speaker {
+    color: var(--retro-yellow);
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 8px;
+    text-transform: uppercase;
+}
+
+.dialog-close {
+    margin-top: 10px;
+    padding: 5px 10px;
+    background: var(--retro-green);
+    border: 2px solid var(--retro-dark);
+    color: var(--retro-dark);
+    font-family: inherit;
+    font-size: 7px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.dialog-close:hover {
+    background: var(--retro-yellow);
+    transform: scale(1.05);
+}
+
+.dialog-close:active {
+    transform: scale(0.95);
 }
 
 .dialog-content::before {
@@ -729,6 +1051,72 @@ body {
     content: '⚔';
     margin-right: 8px;
     color: var(--retro-red);
+    image-rendering: pixelated;
+    filter: contrast(1.2);
+}
+
+/* Attack Buttons */
+.attack-buttons {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.attack-btn {
+    padding: 12px 20px;
+    background: var(--retro-dark);
+    border: 3px solid var(--retro-green);
+    color: var(--retro-green);
+    font-family: inherit;
+    font-size: 9px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+}
+
+.attack-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(0, 255, 65, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.attack-btn:hover {
+    background: var(--retro-green);
+    color: var(--retro-dark);
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.8);
+}
+
+.attack-btn:active {
+    transform: scale(0.95);
+}
+
+.attack-btn:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+.attack-btn.used {
+    opacity: 0.5;
+    cursor: not-allowed;
+    border-color: var(--retro-gray);
+}
+
+.attack-btn.used:hover {
+    transform: scale(1);
+    background: var(--retro-dark);
+    color: var(--retro-gray);
 }
 
 .boss-hp-text {

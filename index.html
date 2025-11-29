@@ -22,6 +22,10 @@
     <!-- Retro HUD Header -->
     <div class="hud-header">
         <div class="hud-left">
+            <div class="character-avatar" id="character-avatar" title="Your Character">
+                <div class="avatar-face">👤</div>
+                <div class="avatar-status" id="avatar-status"></div>
+            </div>
             <div class="hud-stat">
                 <span class="hud-label">LEVEL</span>
                 <span class="hud-value" id="current-level">1</span>
@@ -29,6 +33,12 @@
             <div class="hud-stat">
                 <span class="hud-label">XP</span>
                 <span class="hud-value" id="current-xp">0</span>
+            </div>
+            <div class="hud-stat">
+                <span class="hud-label">INSPIRATION</span>
+                <div class="inspiration-bar">
+                    <div class="inspiration-fill" id="inspiration-bar"></div>
+                </div>
             </div>
             <button class="sound-toggle" id="sound-toggle" title="Toggle Sound">
                 <span class="sound-icon">🔊</span>
@@ -43,6 +53,15 @@
                 <span class="hud-value" id="achievement-count">0/10</span>
             </div>
         </div>
+    </div>
+
+    <!-- Particle Container -->
+    <div class="particles-container" id="particles-container"></div>
+
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="scanlines"></div>
+        <div class="pixel-grid"></div>
     </div>
 
     <!-- Mobile Menu Toggle -->
@@ -149,61 +168,70 @@
                     <div class="transition-subtitle">Les femmes qui ont ouvert la voie</div>
                 </div>
                 
-                <div class="pixel-portrait">
+                <div class="pixel-portrait clickable-portrait" data-character="marie-curie">
                     <div class="portrait-frame portrait-scientist">
-                        <div class="portrait-pixel">🔬</div>
+                        <div class="portrait-pixel pixel-emoji">🔬</div>
+                        <div class="portrait-glow"></div>
                     </div>
                     <div class="portrait-info">
-                        <h3 class="portrait-name">Marie Curie (1867-1934)</h3>
+                        <h3 class="portrait-name">Marie Curie (1867-1934) <span class="click-hint">[CLICK]</span></h3>
                         <p class="retro-text">
                             Première femme à recevoir un prix Nobel et seule personne à en recevoir 
                             deux dans deux domaines scientifiques différents (Physique et Chimie). 
                             Ses recherches sur la radioactivité ont révolutionné la science.
                         </p>
-                        <div class="quote-dialog">
+                        <div class="quote-dialog hidden" id="marie-curie-dialog">
                             <div class="dialog-arrow">▼</div>
                             <div class="dialog-content">
+                                <div class="dialog-speaker">MARIE CURIE:</div>
                                 "Rien dans la vie n'est à craindre, tout est à comprendre."
+                                <button class="dialog-close">[CONTINUER]</button>
                             </div>
                         </div>
                     </div>
                 </div>
                 
-                <div class="pixel-portrait">
+                <div class="pixel-portrait clickable-portrait" data-character="rosa-parks">
                     <div class="portrait-frame portrait-activist">
-                        <div class="portrait-pixel">✊</div>
+                        <div class="portrait-pixel pixel-emoji">✊</div>
+                        <div class="portrait-glow"></div>
                     </div>
                     <div class="portrait-info">
-                        <h3 class="portrait-name">Rosa Parks (1913-2005)</h3>
+                        <h3 class="portrait-name">Rosa Parks (1913-2005) <span class="click-hint">[CLICK]</span></h3>
                         <p class="retro-text">
                             Figure emblématique du mouvement des droits civiques aux États-Unis. 
                             Son refus de céder sa place dans un bus a déclenché le boycott de 
                             Montgomery et marqué un tournant dans la lutte contre la ségrégation.
                         </p>
-                        <div class="quote-dialog">
+                        <div class="quote-dialog hidden" id="rosa-parks-dialog">
                             <div class="dialog-arrow">▼</div>
                             <div class="dialog-content">
+                                <div class="dialog-speaker">ROSA PARKS:</div>
                                 "Je n'ai pas bougé parce que j'étais fatiguée. J'étais fatiguée de céder."
+                                <button class="dialog-close">[CONTINUER]</button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="pixel-portrait">
+                <div class="pixel-portrait clickable-portrait" data-character="amelia-earhart">
                     <div class="portrait-frame portrait-aviator">
-                        <div class="portrait-pixel">✈</div>
+                        <div class="portrait-pixel pixel-emoji">✈</div>
+                        <div class="portrait-glow"></div>
                     </div>
                     <div class="portrait-info">
-                        <h3 class="portrait-name">Amelia Earhart (1897-1937)</h3>
+                        <h3 class="portrait-name">Amelia Earhart (1897-1937) <span class="click-hint">[CLICK]</span></h3>
                         <p class="retro-text">
                             Première femme à traverser l'océan Atlantique en avion en solo. 
                             Elle a brisé de nombreux records d'aviation et inspiré des générations 
                             de femmes à poursuivre leurs rêves malgré les obstacles.
                         </p>
-                        <div class="quote-dialog">
+                        <div class="quote-dialog hidden" id="amelia-earhart-dialog">
                             <div class="dialog-arrow">▼</div>
                             <div class="dialog-content">
+                                <div class="dialog-speaker">AMELIA EARHART:</div>
                                 "L'aventure vaut la peine en elle-même."
+                                <button class="dialog-close">[CONTINUER]</button>
                             </div>
                         </div>
                     </div>
@@ -311,8 +339,20 @@
                     <div class="boss-content">
                         <p class="retro-text">
                             Les femmes dirigeantes continuent de briser les barrières. 
-                            Découvrez leurs histoires pour affaiblir ce boss!
+                            <strong>CLIQUEZ sur les portraits pour ATTAQUER!</strong>
                         </p>
+                        
+                        <div class="attack-buttons">
+                            <button class="attack-btn" data-attack="quote" data-damage="10">
+                                💬 CITER UNE FEMME (-10 HP)
+                            </button>
+                            <button class="attack-btn" data-attack="knowledge" data-damage="15">
+                                📚 PARTAGER CONNAISSANCE (-15 HP)
+                            </button>
+                            <button class="attack-btn" data-attack="inspire" data-damage="20">
+                                ✨ INSPIRER (-20 HP)
+                            </button>
+                        </div>
                         
                         <div class="boss-attacks" id="boss-attacks">
                             <!-- Quotes will appear here as "attacks" -->

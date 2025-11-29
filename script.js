@@ -33,6 +33,9 @@ let bossQuotes = [
     { text: "Les femmes ne sont pas assez fortes!", hp: 10 }
 ];
 let bossQuotesShown = 0;
+let inspirationLevel = 0;
+let maxInspiration = 100;
+let particlesEnabled = true;
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
@@ -46,6 +49,11 @@ document.addEventListener('DOMContentLoaded', () => {
     initializeBossBattle();
     checkSpeedReader();
     checkExplorer();
+    initializeCharacterAvatar();
+    initializePortraitInteractions();
+    initializeParticleSystem();
+    initializeAttackButtons();
+    initializeGameTransitions();
 });
 
 // Quest Log Navigation
@@ -157,8 +165,12 @@ function showAchievementPopup(achievementName) {
 
 function playAchievementSound() {
     if (!soundEnabled) return;
+    playSound(800, 0.3, 'square');
+}
+
+function playSound(frequency, duration, type = 'sine') {
+    if (!soundEnabled) return;
     
-    // Create a simple retro beep sound using Web Audio API
     try {
         const audioContext = new (window.AudioContext || window.webkitAudioContext)();
         const oscillator = audioContext.createOscillator();
@@ -167,22 +179,30 @@ function playAchievementSound() {
         oscillator.connect(gainNode);
         gainNode.connect(audioContext.destination);
         
-        oscillator.frequency.value = 800;
-        oscillator.type = 'square';
+        oscillator.frequency.value = frequency;
+        oscillator.type = type;
         
-        gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
-        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+        gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
         
         oscillator.start(audioContext.currentTime);
-        oscillator.stop(audioContext.currentTime + 0.3);
+        oscillator.stop(audioContext.currentTime + duration);
     } catch (e) {
-        // Fallback if audio context is not available
         console.log('Audio not available');
     }
 }
 
+function playClickSound() {
+    playSound(400, 0.1, 'square');
+}
+
+function playHoverSound() {
+    playSound(300, 0.05, 'sine');
+}
+
 function addXP(amount) {
     currentXP += amount;
+    addInspiration(amount / 2); // Gain inspiration from XP
     
     // Check for level up
     const newLevel = Math.floor(currentXP / xpPerLevel) + 1;
@@ -191,6 +211,20 @@ function addXP(amount) {
     }
     
     updateXPDisplay();
+    createParticles(5, 'star');
+}
+
+function addInspiration(amount) {
+    inspirationLevel = Math.min(maxInspiration, inspirationLevel + amount);
+    updateInspirationBar();
+}
+
+function updateInspirationBar() {
+    const bar = document.getElementById('inspiration-bar');
+    if (bar) {
+        const percentage = (inspirationLevel / maxInspiration) * 100;
+        bar.style.width = percentage + '%';
+    }
 }
 
 function levelUp(newLevel) {
@@ -203,6 +237,19 @@ function levelUp(newLevel) {
             levelElement.style.animation = 'glow 0.5s ease-in-out';
         }, 10);
     }
+    
+    // Update avatar
+    updateAvatarExpression();
+    const avatar = document.getElementById('character-avatar');
+    if (avatar) {
+        avatar.classList.add('level-up');
+        setTimeout(() => {
+            avatar.classList.remove('level-up');
+        }, 500);
+    }
+    
+    // Create celebration particles
+    createParticles(20, 'star');
     
     // Play level up sound
     playLevelUpSound();
@@ -704,6 +751,280 @@ document.querySelectorAll('img').forEach(img => {
     img.style.imageRendering = 'crisp-edges';
 });
 
+// Character Avatar System
+function initializeCharacterAvatar() {
+    const avatar = document.getElementById('character-avatar');
+    if (avatar) {
+        updateAvatarExpression();
+        
+        avatar.addEventListener('click', () => {
+            playClickSound();
+            createParticles(10, 'star');
+            showAvatarMessage();
+        });
+    }
+}
+
+function updateAvatarExpression() {
+    const avatarFace = document.querySelector('.avatar-face');
+    if (!avatarFace) return;
+    
+    // Change expression based on level
+    if (currentLevel >= 5) {
+        avatarFace.textContent = '😎';
+    } else if (currentLevel >= 3) {
+        avatarFace.textContent = '😊';
+    } else {
+        avatarFace.textContent = '👤';
+    }
+    
+    // Pixelate emoji
+    avatarFace.style.imageRendering = 'pixelated';
+    avatarFace.style.filter = 'contrast(1.2) brightness(1.1)';
+}
+
+function showAvatarMessage() {
+    const messages = [
+        `Niveau ${currentLevel}! Continue!`,
+        `${unlockedAchievements.size} achievements débloqués!`,
+        `XP: ${currentXP}`,
+        'Tu progresses bien!'
+    ];
+    const message = messages[Math.floor(Math.random() * messages.length)];
+    
+    // Create temporary message
+    const msgEl = document.createElement('div');
+    msgEl.className = 'avatar-message';
+    msgEl.textContent = message;
+    msgEl.style.cssText = `
+        position: fixed;
+        top: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--retro-bg);
+        border: 3px solid var(--retro-green);
+        padding: 10px 15px;
+        font-size: 8px;
+        color: var(--retro-green);
+        z-index: 1000;
+        animation: message-fade 2s ease-out forwards;
+    `;
+    document.body.appendChild(msgEl);
+    
+    setTimeout(() => msgEl.remove(), 2000);
+}
+
+// Portrait Interactions
+function initializePortraitInteractions() {
+    const portraits = document.querySelectorAll('.clickable-portrait');
+    
+    portraits.forEach(portrait => {
+        const frame = portrait.querySelector('.portrait-frame');
+        const characterId = portrait.dataset.character;
+        
+        if (frame) {
+            frame.addEventListener('click', (e) => {
+                e.stopPropagation();
+                playClickSound();
+                createParticles(8, 'star', frame);
+                showPortraitDialog(characterId);
+                addInspiration(5);
+            });
+            
+            frame.addEventListener('mouseenter', () => {
+                playHoverSound();
+                createParticles(3, 'normal', frame);
+            });
+        }
+    });
+    
+    // Close dialog buttons
+    document.querySelectorAll('.dialog-close').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            playClickSound();
+            const dialog = btn.closest('.quote-dialog');
+            if (dialog) {
+                dialog.classList.add('hidden');
+            }
+        });
+    });
+}
+
+function showPortraitDialog(characterId) {
+    const dialog = document.getElementById(`${characterId}-dialog`);
+    if (dialog) {
+        dialog.classList.remove('hidden');
+        playSound(600, 0.2, 'sine');
+    }
+}
+
+// Particle System
+function initializeParticleSystem() {
+    // Create particles on various interactions
+    document.addEventListener('click', (e) => {
+        if (particlesEnabled && !e.target.closest('.particles-container')) {
+            createParticles(3, 'normal', e.target);
+        }
+    }, true);
+}
+
+function createParticles(count, type = 'normal', element = null) {
+    if (!particlesEnabled) return;
+    
+    const container = document.getElementById('particles-container');
+    if (!container) return;
+    
+    const rect = element ? element.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2 };
+    const x = rect.left + (rect.width || 0) / 2;
+    const y = rect.top + (rect.height || 0) / 2;
+    
+    for (let i = 0; i < count; i++) {
+        const particle = document.createElement('div');
+        particle.className = type === 'star' ? 'particle star-particle animating' : 'particle animating';
+        
+        const angle = (Math.PI * 2 * i) / count;
+        const velocity = 30 + Math.random() * 20;
+        const vx = Math.cos(angle) * velocity;
+        const vy = Math.sin(angle) * velocity - 50; // Upward movement
+        
+        particle.style.left = x + 'px';
+        particle.style.top = y + 'px';
+        particle.style.setProperty('--vx', vx + 'px');
+        particle.style.setProperty('--vy', vy + 'px');
+        
+        container.appendChild(particle);
+        
+        setTimeout(() => particle.remove(), 1000);
+    }
+}
+
+// Attack Buttons
+function initializeAttackButtons() {
+    const attackButtons = document.querySelectorAll('.attack-btn');
+    
+    attackButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (btn.classList.contains('used')) return;
+            
+            const damage = parseInt(btn.dataset.damage) || 10;
+            attackBoss(damage);
+            btn.classList.add('used');
+            playClickSound();
+            createParticles(15, 'star', btn);
+            
+            setTimeout(() => {
+                btn.classList.remove('used');
+            }, 2000);
+        });
+    });
+}
+
+function attackBoss(damage) {
+    bossHP = Math.max(0, bossHP - damage);
+    
+    const hpFill = document.getElementById('boss-hp-fill');
+    const hpText = document.getElementById('boss-hp-text');
+    
+    if (hpFill) {
+        hpFill.style.width = bossHP + '%';
+    }
+    
+    if (hpText) {
+        hpText.textContent = `HP: ${Math.round(bossHP)}/100`;
+    }
+    
+    // Screen shake effect
+    document.body.style.animation = 'none';
+    setTimeout(() => {
+        document.body.style.animation = 'screen-shake 0.3s ease-out';
+    }, 10);
+    
+    // Show attack quote
+    if (bossHP > 0) {
+        const quotes = [
+            "La barrière résiste!",
+            "Continue d'attaquer!",
+            "Tu progresses!",
+            "Presque là!"
+        ];
+        showBossQuote({ text: quotes[Math.floor(Math.random() * quotes.length)] });
+    }
+    
+    // Check if boss defeated
+    if (bossHP <= 0 && !unlockedAchievements.has('boss-defeated')) {
+        unlockAchievement('boss-defeated');
+        createParticles(30, 'star');
+        playSound(1000, 0.5, 'square');
+    }
+    
+    addXP(damage);
+}
+
+// Game Transitions
+function initializeGameTransitions() {
+    const sections = document.querySelectorAll('.content-section');
+    
+    sections.forEach(section => {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    createScreenTransition();
+                }
+            });
+        }, { threshold: 0.3 });
+        
+        observer.observe(section);
+    });
+}
+
+function createScreenTransition() {
+    const transition = document.createElement('div');
+    transition.className = 'screen-transition';
+    transition.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--retro-dark);
+        z-index: 10000;
+        opacity: 0;
+        pointer-events: none;
+        animation: transition-flash 0.3s ease-out;
+    `;
+    document.body.appendChild(transition);
+    
+    setTimeout(() => transition.remove(), 300);
+}
+
+// Add CSS animations
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes screen-shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+    
+    @keyframes transition-flash {
+        0% { opacity: 0; }
+        50% { opacity: 0.3; }
+        100% { opacity: 0; }
+    }
+    
+    @keyframes message-fade {
+        0% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+        20% { opacity: 1; transform: translateX(-50%) translateY(0); }
+        80% { opacity: 1; transform: translateX(-50%) translateY(0); }
+        100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+    }
+`;
+document.head.appendChild(style);
+
+// Store original levelUp function
+const originalLevelUpFunction = levelUp;
+
 // Easter egg: Konami code
 let konamiCode = [];
 const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
@@ -720,6 +1041,7 @@ document.addEventListener('keydown', (e) => {
             unlockAchievement(achievementId, false);
         });
         showAchievementPopup('EASTER EGG DÉCOUVERT!');
+        createParticles(50, 'star');
         konamiCode = [];
     }
 });
